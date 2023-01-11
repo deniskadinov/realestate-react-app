@@ -3,26 +3,35 @@ import { hostUrl } from '../../../common/urls';
 
 export default function Users() {
     const [userList, setUserList] = useState([]);
+    const [loading, setLoading] = useState(false);
 
-    const getUserInfo = () => {
+    const getUserList = () => {
+        setLoading(true);
         fetch(`${hostUrl}/users`)
             .then((resp) => resp.json())
-            .then(setUserList);
+            .then((list) => {
+                setUserList(list);
+                setLoading(false);
+            });
     };
 
     useEffect(() => {
-        getUserInfo();
+        getUserList();
     }, []);
 
     return (
-        <div className="userList">
-            {userList.map((user) => (
-                <div className="userItem" key={user._id}>
-                    <div>{user.first_name}</div>
-                    <button>Edit</button>
-                    <button>Delete</button>
-                </div>
-            ))}
+        <div className="list">
+            {loading
+                ? 'downloading...'
+                : userList.map((user) => (
+                      <div className="listItem" key={user._id}>
+                          <div>{user.first_name}</div>
+                          <div className="listItem__buttons">
+                              <button>Edit</button>
+                              <button>Delete</button>
+                          </div>
+                      </div>
+                  ))}
         </div>
     );
 }
