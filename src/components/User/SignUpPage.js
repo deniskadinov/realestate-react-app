@@ -49,14 +49,14 @@ export default function SignUpPage() {
         if (e.target.checked) {
             setUserInfo({
                 ...userInfo,
-                role: ROLES_ENUM.seller
-            })
-            return
+                role: ROLES_ENUM.seller,
+            });
+            return;
         }
         setUserInfo({
             ...userInfo,
-            role: ROLES_ENUM.user
-        })
+            role: ROLES_ENUM.user,
+        });
     };
 
     return (
@@ -74,6 +74,7 @@ export default function SignUpPage() {
                 <article className="form-row">
                     <label>Password</label>
                     <input
+                        autoComplete="true"
                         type="password"
                         name="password"
                         value={userInfo.password || ''}
